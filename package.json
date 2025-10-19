@@ -1,0 +1,23 @@
+{
+  "name": "ai-helper",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "stub",
+    "ui"
+  ],
+  "scripts": {
+    "start": "bun --cwd server start",
+    "dev:server": "bun --cwd server dev",
+    "dev:ui": "bun --cwd ui dev",
+    "dev:stub": "bun --cwd stub dev",
+    "dev": "bunx concurrently --kill-others-on-fail \"bun run dev:server\" \"bun run dev:ui\" \"bun run dev:stub\"",
+    "build": "bun workspaces run build",
+    "test": "bun workspaces run test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "packageManager": "bun@1.0.0"
+}
